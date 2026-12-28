@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>علاء حداد | الجلديات الفاخرة، البدلات الرسمية والأزياء العصرية</title>
+    <meta
+      name="description"
+      content="وكالة علاء حداد — وجهة متكاملة للجلديات الطبيعية الفاخرة والأزياء العصرية: أحذية جلدية، حقائب، محافظ وأحزمة، سترات ومعاطف، بدلات رسمية، وملابس وجينز بتوصيل سريع لجميع المحافظات."
+    />
+    <meta property="og:title" content="وكالة علاء حداد | الجلديات الفاخرة والأزياء العصرية" />
+    <meta
+      property="og:description"
+      content="تشكيلة راقية من الأحذية الجلدية، الحقائب، المحافظ والأحزمة، السترات، البدلات الرسمية، والملابس العصرية."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/images/hero-editorial.webp" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231F1B18'/%3E%3Crect x='6' y='6' width='52' height='52' rx='6' fill='none' stroke='%23A67B5B' stroke-width='1.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='serif' font-size='26' fill='%23FAF7F2'%3E%D8%B9%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#categories-bar">تجاوز إلى التشكيلة</a>
+
+    <!-- الشريط العلوي الثابت والنحيف -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#hero" class="brand" aria-label="وكالة علاء حداد — العودة للأعلى">
+          <span class="brand-monogram" aria-hidden="true">ع</span>
+          <span class="brand-text">
+            <span class="brand-name">علاء حداد</span>
+            <span class="brand-tagline">جلديات وأزياء فاخرة</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="أقسام المتجر">
+          <a href="#shoes" class="nav-link" data-section="shoes">الأحذية</a>
+          <a href="#bags" class="nav-link" data-section="bags">الحقائب</a>
+          <a href="#wallets-belts" class="nav-link" data-section="wallets-belts">المحافظ والأحزمة</a>
+          <a href="#jackets" class="nav-link" data-section="jackets">السترات</a>
+          <a href="#suits" class="nav-link" data-section="suits">البدلات الرسمية</a>
+          <a href="#clothing-jeans" class="nav-link" data-section="clothing-jeans">الملابس والجينز</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="currency-toggle-btn"
+            class="icon-btn currency-btn"
+            aria-label="تبديل العملة بين الدينار العراقي والدولار الأمريكي"
+            title="تبديل العملة"
+          >
+            <span id="currency-label">د.ع</span>
+          </button>
+
+          <button
+            type="button"
+            id="open-search-btn"
+            class="icon-btn"
+            aria-label="البحث في المنتجات"
+            aria-haspopup="dialog"
+            title="بحث (Ctrl+K)"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="open-cart-btn"
+            class="icon-btn cart-btn"
+            aria-label="فتح سلة التسوق"
+            aria-haspopup="dialog"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8h12l1 12H5L6 8z" />
+              <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+            </svg>
+            <span class="cart-badge is-empty" id="cart-count" aria-live="polite">0</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="icon-btn mobile-menu-btn"
+            aria-label="فتح قائمة الأقسام"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg class="menu-open-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+            <svg class="menu-close-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- قائمة الهاتف المنسدلة -->
+      <div class="mobile-nav" id="mobile-nav" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#shoes" class="mobile-nav-link" data-section="shoes">الأحذية الجلدية</a>
+          <a href="#bags" class="mobile-nav-link" data-section="bags">الحقائب الجلدية</a>
+          <a href="#wallets-belts" class="mobile-nav-link" data-section="wallets-belts">المحافظ والأحزمة الجلدية</a>
+          <a href="#jackets" class="mobile-nav-link" data-section="jackets">السترات والمعاطف</a>
+          <a href="#suits" class="mobile-nav-link" data-section="suits">البدلات الرسمية</a>
+          <a href="#clothing-jeans" class="mobile-nav-link" data-section="clothing-jeans">الملابس والجينز</a>
+          <a href="#lookbook" class="mobile-nav-link">تنسيق الإطلالات</a>
+          <a href="#contact" class="mobile-nav-link">تواصل معنا</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- القسم الافتتاحي (Hero Section) -->
+      <section id="hero" class="hero" aria-label="الواجهة الرئيسية">
+        <img
+          src="assets/images/hero-editorial.webp"
+          alt="تشكيلة وكالة علاء حداد من الأحذية الجلدية وحقيبة العمل والبدلة الصوفية والحزام البرونزي"
+          class="hero-image"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <h1 class="hero-title">أناقة الجلد الطبيعي، وتفاصيل الحضور الراقي</h1>
+            <p class="hero-subtitle">
+              تشكيلة منتقاة بعناية من الأحذية الجلدية، الحقائب، المحافظ والأحزمة، السترات، البدلات الرسمية، والأزياء العصرية في وكالة علاء حداد.
+            </p>
+            <a href="#categories-bar" class="btn btn-hero">
+              <span>تصفح التشكيلة</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <polyline points="19 12 12 19 5 12" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- شريط التصنيفات السريعة -->
+      <section id="categories-bar" class="categories-strip" aria-label="الانتقال السريع للأقسام">
+        <div class="container">
+          <div class="categories-strip-header reveal">
+            <span class="section-eyebrow">أقسام الوكالة</span>
+            <p class="categories-strip-note">جميع الأقسام معروضة بالتسلسل أدناه — انقر للانتقال المباشر</p>
+          </div>
+          <div class="categories-grid" id="categories-grid"></div>
+        </div>
+      </section>
+
+      <!-- أقسام المنتجات المتتابعة (تُعرض كاملة بتدفق طبيعي بدون إخفاء) -->
+      <div id="catalog-sections"></div>
+
+      <!-- قسم جودة الجلد والحرفية (Why Us) -->
+      <section id="craftsmanship" class="section-block craftsmanship-section" aria-labelledby="craftsmanship-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-eyebrow">معايير وكالة علاء حداد</span>
+            <h2 class="section-title" id="craftsmanship-title">جودة الجلد وحرفية التفاصيل</h2>
+            <p class="section-desc">
+              كل قطعة تصل إلى يديك تمر بانتقاء دقيق للخامة وفحص شامل للخياطة والتشطيب قبل التغليف.
+            </p>
+          </div>
+
+          <div class="values-grid">
+            <article class="value-card reveal">
+              <div class="value-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <h3 class="value-title">جلد طبيعي 100%</h3>
+              <p class="value-text">
+                نعتمد جلود العجل والبقر كاملة الحبيبات (Full-Grain) التي تتنفس طبيعياً وتزداد جمالاً ولمعاناً مع مرور الوقت.
+              </p>
+            </article>
+
+            <article class="value-card reveal">
+              <div class="value-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="5" />
+                  <path d="M8.5 13L7 21l5-3 5 3-1.5-8" />
+                </svg>
+              </div>
+              <h3 class="value-title">خياطة متقنة وضمان</h3>
+              <p class="value-text">
+                حياكة محكمة، حواف مصقولة، وإكسسوارات معدنية برونزية مطفية مقاومة للبهتان مع ضمان جودة على كل قطعة.
+              </p>
+            </article>
+
+            <article class="value-card reveal">
+              <div class="value-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="8" width="18" height="4" rx="1" />
+                  <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8" />
+                  <line x1="12" y1="8" x2="12" y2="21" />
+                  <path d="M12 8c-2 0-4-1.5-4-3s1.5-2 3-1l1 4z" />
+                  <path d="M12 8c2 0 4-1.5 4-3s-1.5-2-3-1l-1 4z" />
+                </svg>
+              </div>
+              <h3 class="value-title">تغليف فاخر للهدايا</h3>
+              <p class="value-text">
+                تُقدّم الحقائب والمحافظ والأحزمة بعلب أنيقة وأكياس حماية قماشية، جاهزة للإهداء مباشرة دون أي عناء.
+              </p>
+            </article>
+
+            <article class="value-card reveal">
+              <div class="value-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="13" height="11" rx="1" />
+                  <path d="M15 9h4l3 3v5h-7V9z" />
+                  <circle cx="6.5" cy="18.5" r="1.8" />
+                  <circle cx="18" cy="18.5" r="1.8" />
+                </svg>
+              </div>
+              <h3 class="value-title">توصيل سريع واستبدال مرن</h3>
+              <p class="value-text">
+                شحن موثوق إلى بغداد وجميع المحافظات خلال 24–48 ساعة مع سياسة استبدال مقاس مرنة خلال 14 يوماً.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- قسم تنسيق الإطلالات (Lookbook) -->
+      <section id="lookbook" class="section-block lookbook-section" aria-labelledby="lookbook-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-eyebrow">دليل التنسيق التحريري</span>
+            <h2 class="section-title" id="lookbook-title">تنسيق الإطلالات المتكاملة</h2>
+            <p class="section-desc">
+              انسجام الألوان والخامات بين البدلة أو السترة، الحذاء الجلدي، الحزام، والحقيبة — انقر على أي قطعة لمعاينتها.
+            </p>
+          </div>
+          <div class="lookbook-grid" id="lookbook-grid"></div>
+        </div>
+      </section>
+
+      <!-- قسم آراء العملاء ومؤشرات الثقة -->
+      <section id="reviews" class="section-block reviews-section" aria-labelledby="reviews-title">
+        <div class="container">
+          <div class="trust-bar reveal" id="trust-stats"></div>
+
+          <div class="section-head reveal">
+            <span class="section-eyebrow">تجارب موثقة</span>
+            <h2 class="section-title" id="reviews-title">ماذا يقول عملاؤنا</h2>
+            <p class="section-desc">
+              انطباعات حقيقية من عملاء اقتنوا قطعاً من وكالة علاء حداد في بغداد والمحافظات.
+            </p>
+          </div>
+
+          <div class="reviews-grid" id="reviews-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer id="contact" class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a href="#hero" class="brand footer-brand">
+              <span class="brand-monogram" aria-hidden="true">ع</span>
+              <span class="brand-text">
+                <span class="brand-name">علاء حداد</span>
+                <span class="brand-tagline">ALAA HADDAD AGENCY</span>
+              </span>
+            </a>
+            <p class="footer-about">
+              وكالة متخصصة في الجلديات الطبيعية الفاخرة، البدلات الرسمية، والأزياء العصرية. نؤمن بأن الأناقة الحقيقية تبدأ من جودة الخامة وهدوء التفاصيل.
+            </p>
+            <div class="social-links" aria-label="حسابات التواصل الاجتماعي">
+              <a id="footer-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="واتساب">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+                <span>واتساب</span>
+              </a>
+              <a id="footer-facebook-link" href="https://www.facebook.com/alaahaddad93/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="فيسبوك">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+                <span>فيسبوك</span>
+              </a>
+              <a id="footer-instagram-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="إنستغرام">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+                </svg>
+                <span>إنستغرام</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">أقسام التشكيلة</h3>
+            <ul class="footer-links">
+              <li><a href="#shoes">الأحذية الجلدية</a></li>
+              <li><a href="#bags">الحقائب الجلدية</a></li>
+              <li><a href="#wallets-belts">المحافظ والأحزمة الجلدية</a></li>
+              <li><a href="#jackets">السترات والمعاطف</a></li>
+              <li><a href="#suits">البدلات الرسمية</a></li>
+              <li><a href="#clothing-jeans">الملابس والجينز</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">المواعيد والتواصل</h3>
+            <ul class="footer-meta">
+              <li>
+                <span class="meta-label">أوقات العمل:</span>
+                <span id="footer-hours">يومياً من 10:00 صباحاً حتى 10:00 مساءً</span>
+              </li>
+              <li>
+                <span class="meta-label">العنوان:</span>
+                <span id="footer-address">بغداد — العراق (توصيل لجميع المحافظات)</span>
+              </li>
+              <li>
+                <span class="meta-label">الهاتف والواتساب:</span>
+                <span dir="ltr" id="footer-phone">+964 770 000 0000</span>
+              </li>
+              <li>
+                <span class="meta-label">الاستبدال:</span>
+                <span>ضمان استبدال مرن خلال 14 يوماً</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">النشرة البريدية</h3>
+            <p class="footer-newsletter-desc">
+              اشترك لتصلك إشعارات التشكيلات الموسمية الجديدة والعروض الخاصة بهدوء ودون إزعاج.
+            </p>
+            <form id="newsletter-form" class="newsletter-form" novalidate>
+              <label for="newsletter-email" class="sr-only">البريد الإلكتروني</label>
+              <input
+                type="email"
+                id="newsletter-email"
+                name="email"
+                class="newsletter-input"
+                placeholder="بريدك الإلكتروني"
+                required
+                autocomplete="email"
+              />
+              <button type="submit" class="btn btn-primary newsletter-btn">اشتراك</button>
+            </form>
+            <p id="newsletter-feedback" class="newsletter-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span id="current-year">2026</span> وكالة علاء حداد. جميع الحقوق محفوظة.</p>
+          <p class="footer-note">الصور المعروضة حالياً صور توضيحية تجريبية قابلة للاستبدال المباشر بصور الوكالة الأصلية.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- نافذة المعاينة السريعة (Quick View Modal) -->
+    <div class="overlay" id="quick-view-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+      <div class="overlay-backdrop" data-close-modal="quick-view-modal"></div>
+      <div class="modal-panel quick-view-panel">
+        <button type="button" class="modal-close-btn" data-close-modal="quick-view-modal" aria-label="إغلاق المعاينة السريعة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+
+        <div class="qv-media">
+          <img id="qv-image" src="" alt="" width="800" height="1067" />
+          <span class="product-badge qv-badge" id="qv-badge" hidden></span>
+        </div>
+
+        <div class="qv-details">
+          <span class="section-eyebrow qv-category" id="qv-category"></span>
+          <h2 class="qv-title" id="qv-title"></h2>
+          <p class="qv-price" id="qv-price"></p>
+          <p class="qv-desc" id="qv-desc"></p>
+
+          <div class="qv-option-group">
+            <div class="qv-option-label">
+              <span>اللون المختار:</span>
+              <strong id="qv-color-name"></strong>
+            </div>
+            <div class="swatch-list qv-swatches" id="qv-swatches"></div>
+          </div>
+
+          <div class="qv-option-group">
+            <div class="qv-option-label">
+              <span>المقاس:</span>
+              <strong id="qv-size-name"></strong>
+            </div>
+            <div class="size-grid" id="qv-sizes"></div>
+          </div>
+
+          <div class="qv-option-group qv-qty-row">
+            <span class="qv-option-label-inline">الكمية:</span>
+            <div class="qty-stepper" aria-label="تحديد الكمية">
+              <button type="button" id="qv-qty-dec" class="qty-btn" aria-label="تقليل الكمية">−</button>
+              <span id="qv-qty-val" class="qty-val">1</span>
+              <button type="button" id="qv-qty-inc" class="qty-btn" aria-label="زيادة الكمية">+</button>
+            </div>
+          </div>
+
+          <div class="qv-actions">
+            <button type="button" id="qv-add-btn" class="btn btn-primary btn-block">إضافة إلى السلة</button>
+            <a id="qv-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block">
+              اطلب هذه القطعة عبر واتساب
+            </a>
+          </div>
+
+          <div class="qv-specs">
+            <div class="spec-item">
+              <h3>تفاصيل الخامة والصناعة</h3>
+              <p id="qv-material"></p>
+            </div>
+            <div class="spec-item">
+              <h3>العناية بالقطعة</h3>
+              <p id="qv-care"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- نافذة البحث الفوري (Search Modal) -->
+    <div class="overlay" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
+      <div class="overlay-backdrop" data-close-modal="search-modal"></div>
+      <div class="modal-panel search-panel">
+        <div class="search-panel-header">
+          <h2 id="search-modal-title" class="search-heading">ابحث في تشكيلة علاء حداد</h2>
+          <button type="button" class="modal-close-btn static-close" data-close-modal="search-modal" aria-label="إغلاق البحث">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="search-input-wrap">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="مثال: بدلة، حذاء، أوكسفورد، حقيبة، حزام، جينز..."
+            autocomplete="off"
+          />
+          <button type="button" id="search-clear-btn" class="search-clear-btn" hidden>مسح</button>
+        </div>
+
+        <div class="search-suggestions" id="search-suggestions">
+          <span class="search-meta-label">عمليات بحث شائعة:</span>
+          <div class="suggestion-chips">
+            <button type="button" class="chip-btn" data-search-term="بدلة">بدلات رسمية</button>
+            <button type="button" class="chip-btn" data-search-term="حذاء">أحذية جلدية</button>
+            <button type="button" class="chip-btn" data-search-term="حقيبة">حقائب</button>
+            <button type="button" class="chip-btn" data-search-term="حزام">أحزمة</button>
+            <button type="button" class="chip-btn" data-search-term="محفظة">محافظ</button>
+            <button type="button" class="chip-btn" data-search-term="جينز">جينز</button>
+          </div>
+        </div>
+
+        <div class="search-results-count" id="search-results-count" aria-live="polite"></div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+    </div>
+
+    <!-- سلة التسوق الجانبية المنزلقة (Slide-over Cart Drawer) -->
+    <div class="overlay drawer-overlay" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+      <div class="overlay-backdrop" data-close-modal="cart-drawer"></div>
+      <aside class="drawer-panel">
+        <div class="drawer-header">
+          <div>
+            <h2 id="cart-drawer-title" class="drawer-title">سلة التسوق</h2>
+            <p class="drawer-subtitle" id="cart-items-label">0 منتجات</p>
+          </div>
+          <button type="button" class="modal-close-btn static-close" data-close-modal="cart-drawer" aria-label="إغلاق سلة التسوق">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="shipping-progress" id="shipping-progress-wrap">
+          <p class="shipping-progress-text" id="shipping-progress-text"></p>
+          <div class="shipping-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="shipping-track">
+            <span class="shipping-fill" id="shipping-fill"></span>
+          </div>
+        </div>
+
+        <div class="drawer-body" id="cart-body"></div>
+
+        <div class="drawer-footer" id="cart-footer" hidden>
+          <div class="cart-summary-row">
+            <span>المجموع الفرعي</span>
+            <strong id="cart-subtotal" class="cart-subtotal-val">0 د.ع</strong>
+          </div>
+          <p class="cart-shipping-note" id="cart-shipping-note">التوصيل يُحتسب عند تأكيد الطلب.</p>
+
+          <div class="cart-actions">
+            <a id="cart-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+              إتمام الطلب عبر واتساب
+            </a>
+            <button type="button" id="toggle-quick-order-btn" class="btn btn-outline btn-block">
+              تأكيد الطلب مباشرة
+            </button>
+          </div>
+
+          <form id="quick-order-form" class="quick-order-form" hidden novalidate>
+            <h3 class="qo-title">بيانات التوصيل السريع</h3>
+            <div class="qo-field">
+              <label for="qo-name">الاسم الكامل</label>
+              <input type="text" id="qo-name" required placeholder="مثال: أحمد كريم" autocomplete="name" />
+            </div>
+            <div class="qo-field">
+              <label for="qo-phone">رقم الهاتف</label>
+              <input type="tel" id="qo-phone" required placeholder="0770 000 0000" dir="ltr" autocomplete="tel" />
+            </div>
+            <div class="qo-field">
+              <label for="qo-city">المحافظة والعنوان</label>
+              <input type="text" id="qo-city" required placeholder="بغداد — الكرادة / المنصور..." />
+            </div>
+            <p class="qo-error" id="qo-error" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-block">إرسال وتأكيد الطلب</button>
+          </form>
+        </div>
+      </aside>
+    </div>
+
+    <!-- إشعارات خفيفة (Toasts) -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

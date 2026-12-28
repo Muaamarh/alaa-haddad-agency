@@ -13,7 +13,7 @@ const state = {
     color: null,
     size: null,
   },
-  activeSectionId: CATEGORIES[0].id,
+  activeSectionId: null,
 };
 
 let revealObserver = null;
@@ -72,10 +72,13 @@ function buildWhatsAppUrl(message) {
 // ---------------------------------------------------------------------------
 
 function hydrateStoreMeta() {
+  const waHref = buildWhatsAppUrl('مرحباً وكالة علاء حداد، أود الاستفسار عن التشكيلة المتوفرة.');
   const waBtn = document.getElementById('footer-whatsapp-link');
-  if (waBtn) {
-    waBtn.href = buildWhatsAppUrl('مرحباً وكالة علاء حداد، أود الاستفسار عن التشكيلة المتوفرة.');
-  }
+  if (waBtn) waBtn.href = waHref;
+
+  const mobileWaBtn = document.getElementById('mobile-whatsapp-link');
+  if (mobileWaBtn) mobileWaBtn.href = waHref;
+
   const fbLink = document.getElementById('footer-facebook-link');
   if (fbLink) fbLink.href = STORE_CONFIG.facebookUrl;
 
@@ -103,22 +106,32 @@ function renderCategoriesStrip() {
   const grid = document.getElementById('categories-grid');
   if (!grid) return;
 
-  grid.innerHTML = CATEGORIES.map((cat) => {
+  grid.innerHTML = CATEGORIES.map((cat, idx) => {
     const count = PRODUCTS.filter((p) => p.categoryId === cat.id).length;
+    const num = String(idx + 1).padStart(2, '0');
     return `
-      <a href="#${escapeHtml(cat.id)}" class="category-chip-card reveal">
-        <div class="category-chip-thumb">
-          <img
-            src="${escapeHtml(cat.thumbnail)}"
-            alt="${escapeHtml(cat.title)}"
-            width="96"
-            height="120"
-            loading="lazy"
-          />
-        </div>
-        <div class="category-chip-info">
-          <span class="category-chip-title">${escapeHtml(cat.navLabel)}</span>
-          <span class="category-chip-count">${count} قطع مختارة</span>
+      <a href="#${escapeHtml(cat.id)}" class="category-tile reveal">
+        <img
+          src="${escapeHtml(cat.thumbnail)}"
+          alt="${escapeHtml(cat.title)}"
+          width="400"
+          height="500"
+          loading="lazy"
+        />
+        <div class="category-tile-scrim">
+          <span class="category-tile-num">${num}</span>
+          <div class="category-tile-foot">
+            <div>
+              <span class="category-tile-title">${escapeHtml(cat.navLabel)}</span>
+              <span class="category-tile-count">${count} قطع مختارة</span>
+            </div>
+            <span class="category-tile-arrow" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+            </span>
+          </div>
         </div>
       </a>
     `;
@@ -155,10 +168,22 @@ function renderProductCard(product, isVisibleInitially = false) {
           height="1067"
           loading="lazy"
         />
-        ${product.badge ? `<span class="product-badge">${escapeHtml(product.badge)}</span>` : ''}
+        ${product.badge ? `<span class="glass-badge">${escapeHtml(product.badge)}</span>` : ''}
+        <span class="media-quick-pill" aria-hidden="true">
+          <span>معاينة</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+        </span>
       </div>
+
       <div class="product-body">
-        <span class="product-subcat">${escapeHtml(product.subcategory)}</span>
+        <div class="product-top-meta">
+          <span class="product-subcat">${escapeHtml(product.subcategory)}</span>
+          <div class="swatch-list" role="group" aria-label="الألوان المتوفرة">${swatchesHtml}</div>
+        </div>
+
         <h3 class="product-title">
           <button type="button" class="product-title-btn" data-open-qv="${escapeHtml(product.id)}">
             ${escapeHtml(product.name)}
@@ -166,14 +191,14 @@ function renderProductCard(product, isVisibleInitially = false) {
         </h3>
         <p class="product-desc">${escapeHtml(product.shortDesc)}</p>
 
-        <div class="product-meta-row">
+        <div class="product-foot">
           <span class="product-price" data-price-id="${escapeHtml(product.id)}">${formatProductPrice(product)}</span>
-          <div class="swatch-list" role="group" aria-label="خيارات اللون">${swatchesHtml}</div>
-        </div>
-
-        <div class="product-actions">
-          <button type="button" class="btn btn-outline btn-card-view btn-block" data-open-qv="${escapeHtml(product.id)}">
-            معاينة سريعة
+          <button type="button" class="product-inspect-link" data-open-qv="${escapeHtml(product.id)}">
+            <span>التفاصيل</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
           </button>
         </div>
       </div>
@@ -185,11 +210,12 @@ function renderCatalogSections() {
   const container = document.getElementById('catalog-sections');
   if (!container) return;
 
-  container.innerHTML = CATEGORIES.map((cat) => {
+  container.innerHTML = CATEGORIES.map((cat, idx) => {
     const activeFilter = state.activeFilters[cat.id] || 'الكل';
     const items = PRODUCTS.filter(
       (p) => p.categoryId === cat.id && (activeFilter === 'الكل' || p.subcategory === activeFilter),
     );
+    const num = String(idx + 1).padStart(2, '0');
 
     const pillsHtml = cat.filters
       .map(
@@ -221,10 +247,12 @@ function renderCatalogSections() {
       >
         <div class="container">
           <div class="catalog-header reveal">
-            <div class="catalog-header-text">
-              <span class="section-eyebrow">${escapeHtml(cat.eyebrow)}</span>
-              <h2 class="section-title" id="heading-${escapeHtml(cat.id)}">${escapeHtml(cat.title)}</h2>
-              <p class="section-desc">${escapeHtml(cat.subtitle)}</p>
+            <div class="catalog-title-wrap">
+              <span class="catalog-index" aria-hidden="true">${num}</span>
+              <div class="catalog-header-text">
+                <h2 class="section-title" id="heading-${escapeHtml(cat.id)}">${escapeHtml(cat.title)}</h2>
+                <p class="section-desc">${escapeHtml(cat.subtitle)}</p>
+              </div>
             </div>
             <div class="filter-pills" role="group" aria-label="تصفية ${escapeHtml(cat.title)}">
               ${pillsHtml}
@@ -272,27 +300,27 @@ function renderLookbook() {
         if (!product) return '';
         return `
           <button type="button" class="piece-tag" data-open-qv="${escapeHtml(product.id)}">
-            <span>+ ${escapeHtml(product.name)}</span>
+            + ${escapeHtml(product.name)}
           </button>
         `;
       })
       .join('');
 
     return `
-      <article class="lookbook-card reveal">
-        <div class="lookbook-media">
-          <img
-            src="${escapeHtml(look.image)}"
-            alt="${escapeHtml(look.title)}"
-            width="900"
-            height="1200"
-            loading="lazy"
-          />
-        </div>
-        <div class="lookbook-body">
-          <h3 class="lookbook-title">${escapeHtml(look.title)}</h3>
-          <p class="lookbook-subtitle">${escapeHtml(look.subtitle)}</p>
-          <div class="lookbook-pieces" aria-label="القطع المنسقة">${tagsHtml}</div>
+      <article class="lookbook-poster reveal">
+        <img
+          src="${escapeHtml(look.image)}"
+          alt="${escapeHtml(look.title)}"
+          width="900"
+          height="1200"
+          loading="lazy"
+        />
+        <div class="lookbook-overlay">
+          <div class="lookbook-glass">
+            <h3 class="lookbook-title">${escapeHtml(look.title)}</h3>
+            <p class="lookbook-subtitle">${escapeHtml(look.subtitle)}</p>
+            <div class="lookbook-pieces" aria-label="القطع المنسقة">${tagsHtml}</div>
+          </div>
         </div>
       </article>
     `;
@@ -347,13 +375,13 @@ function renderQuickViewOptions(product) {
       return `
         <button
           type="button"
-          class="swatch-btn${isActive ? ' is-active' : ''}"
-          style="--swatch-color: ${escapeHtml(color.hex)}"
+          class="color-pill-btn${isActive ? ' is-active' : ''}"
           data-qv-color="${escapeHtml(color.name)}"
-          aria-label="اختيار لون ${escapeHtml(color.name)}"
           aria-pressed="${isActive}"
-          title="${escapeHtml(color.name)}"
-        ></button>
+        >
+          <span class="color-pill-dot" style="--swatch-color: ${escapeHtml(color.hex)}" aria-hidden="true"></span>
+          <span>${escapeHtml(color.name)}</span>
+        </button>
       `;
     })
     .join('');
@@ -450,7 +478,7 @@ function renderSearchResults(rawQuery) {
             <div class="search-result-title">${escapeHtml(product.name)}</div>
             <div class="search-result-price">${formatProductPrice(product)}</div>
           </div>
-          <button type="button" class="btn btn-outline btn-card-view" data-search-open-qv="${escapeHtml(product.id)}">
+          <button type="button" class="product-inspect-link" data-search-open-qv="${escapeHtml(product.id)}">
             معاينة
           </button>
         </div>
@@ -460,13 +488,37 @@ function renderSearchResults(rawQuery) {
 }
 
 // ---------------------------------------------------------------------------
-// Overlays / Modals Management
+// Overlays & Right-Side Mobile Drawer Management
 // ---------------------------------------------------------------------------
+
+function openMobileDrawer() {
+  const drawer = document.getElementById('mobile-nav');
+  const btn = document.getElementById('mobile-menu-btn');
+  if (!drawer || !btn) return;
+  closeAllOverlays();
+  lastFocusedElement = document.activeElement;
+  drawer.hidden = false;
+  btn.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('modal-open');
+}
+
+function closeMobileDrawer() {
+  const drawer = document.getElementById('mobile-nav');
+  const btn = document.getElementById('mobile-menu-btn');
+  if (!drawer || !btn || drawer.hidden) return;
+  drawer.hidden = true;
+  btn.setAttribute('aria-expanded', 'false');
+  const anyOverlayOpen = Array.from(document.querySelectorAll('.overlay')).some((ov) => !ov.hidden);
+  if (!anyOverlayOpen) {
+    document.body.classList.remove('modal-open');
+  }
+}
 
 function openOverlay(id, focusSelector = null) {
   const el = document.getElementById(id);
   if (!el) return;
 
+  closeMobileDrawer();
   document.querySelectorAll('.overlay').forEach((ov) => {
     if (ov.id !== id) ov.hidden = true;
   });
@@ -501,17 +553,34 @@ function closeAllOverlays() {
   document.querySelectorAll('.overlay').forEach((ov) => {
     ov.hidden = true;
   });
+  const drawer = document.getElementById('mobile-nav');
+  const btn = document.getElementById('mobile-menu-btn');
+  if (drawer) drawer.hidden = true;
+  if (btn) btn.setAttribute('aria-expanded', 'false');
   document.body.classList.remove('modal-open');
 }
 
 // ---------------------------------------------------------------------------
-// Scroll Spy & Subtle Scroll Reveal
+// Scroll Progress, Scroll Spy & Subtle Scroll Reveal
 // ---------------------------------------------------------------------------
 
-function updateHeaderScrollState() {
+function updateScrollUI() {
+  const scrollY = window.scrollY;
   const header = document.getElementById('site-header');
   if (header) {
-    header.classList.toggle('is-scrolled', window.scrollY > 18);
+    header.classList.toggle('is-scrolled', scrollY > 18);
+  }
+
+  const progressBar = document.getElementById('scroll-progress-bar');
+  if (progressBar) {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+    progressBar.style.width = `${pct.toFixed(1)}%`;
+  }
+
+  const backTop = document.getElementById('back-to-top');
+  if (backTop) {
+    backTop.hidden = scrollY < 1100;
   }
 }
 
@@ -535,20 +604,19 @@ function initScrollSpy() {
   if (!sections.length) return;
 
   const computeCurrentSection = () => {
-    const probeY = window.scrollY + 180;
+    const probeY = window.scrollY + 190;
+    const firstTop = sections[0].offsetTop;
+
+    if (probeY < firstTop) {
+      setActiveNavSection(null);
+      return;
+    }
+
     let current = sections[0].getAttribute('data-spy-section');
     for (const sec of sections) {
       if (sec.offsetTop <= probeY) {
         current = sec.getAttribute('data-spy-section');
       }
-    }
-    if (window.scrollY < 260) {
-      state.activeSectionId = null;
-      document.querySelectorAll('.nav-link[data-section], .mobile-nav-link[data-section]').forEach((link) => {
-        link.classList.remove('is-active');
-        link.removeAttribute('aria-current');
-      });
-      return;
     }
     setActiveNavSection(current);
   };
@@ -557,9 +625,9 @@ function initScrollSpy() {
   window.addEventListener(
     'scroll',
     () => {
-      updateHeaderScrollState();
       if (!ticking) {
         requestAnimationFrame(() => {
+          updateScrollUI();
           computeCurrentSection();
           ticking = false;
         });
@@ -569,7 +637,7 @@ function initScrollSpy() {
     { passive: true },
   );
 
-  updateHeaderScrollState();
+  updateScrollUI();
   computeCurrentSection();
 }
 
@@ -589,7 +657,7 @@ function initScrollReveal() {
         }
       });
     },
-    { rootMargin: '0px 0px -40px 0px', threshold: 0.06 },
+    { rootMargin: '0px 0px -36px 0px', threshold: 0.05 },
   );
 
   elements.forEach((el) => {
@@ -608,21 +676,29 @@ function initScrollReveal() {
 
 function bindEvents() {
   const mobileBtn = document.getElementById('mobile-menu-btn');
-  const mobileNav = document.getElementById('mobile-nav');
-  if (mobileBtn && mobileNav) {
-    mobileBtn.addEventListener('click', () => {
-      const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
-      mobileBtn.setAttribute('aria-expanded', String(!expanded));
-      mobileNav.hidden = expanded;
-    });
+  const mobileClose = document.getElementById('mobile-menu-close');
+  const mobileBackdrop = document.getElementById('mobile-nav-backdrop');
+  const mobileDrawer = document.getElementById('mobile-nav');
 
-    mobileNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileBtn.setAttribute('aria-expanded', 'false');
-        mobileNav.hidden = true;
-      });
-    });
-  }
+  mobileBtn?.addEventListener('click', () => {
+    const isOpen = mobileBtn.getAttribute('aria-expanded') === 'true';
+    if (isOpen) {
+      closeMobileDrawer();
+    } else {
+      openMobileDrawer();
+    }
+  });
+
+  mobileClose?.addEventListener('click', closeMobileDrawer);
+  mobileBackdrop?.addEventListener('click', closeMobileDrawer);
+
+  mobileDrawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMobileDrawer);
+  });
+
+  document.getElementById('back-to-top')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   document.getElementById('open-search-btn')?.addEventListener('click', () => {
     const input = document.getElementById('search-input');

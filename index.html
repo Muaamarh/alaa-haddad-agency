@@ -34,6 +34,25 @@
     <!-- الشريط العلوي الثابت والنحيف -->
     <header class="site-header" id="site-header">
       <div class="container header-inner">
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="icon-btn mobile-menu-btn"
+          aria-label="فتح قائمة الأقسام"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg class="menu-open-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="menu-close-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+
         <a href="#hero" class="brand" aria-label="وكالة علاء حداد — العودة للأعلى">
           <span class="brand-monogram" aria-hidden="true">ع</span>
           <span class="brand-text">
@@ -54,16 +73,6 @@
         <div class="header-actions">
           <button
             type="button"
-            id="currency-toggle-btn"
-            class="icon-btn currency-btn"
-            aria-label="تبديل العملة بين الدينار العراقي والدولار الأمريكي"
-            title="تبديل العملة"
-          >
-            <span id="currency-label">د.ع</span>
-          </button>
-
-          <button
-            type="button"
             id="open-search-btn"
             class="icon-btn"
             aria-label="البحث في المنتجات"
@@ -73,39 +82,6 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <line x1="20" y1="20" x2="16.2" y2="16.2" />
-            </svg>
-          </button>
-
-          <button
-            type="button"
-            id="open-cart-btn"
-            class="icon-btn cart-btn"
-            aria-label="فتح سلة التسوق"
-            aria-haspopup="dialog"
-          >
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 8h12l1 12H5L6 8z" />
-              <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-            </svg>
-            <span class="cart-badge is-empty" id="cart-count" aria-live="polite">0</span>
-          </button>
-
-          <button
-            type="button"
-            id="mobile-menu-btn"
-            class="icon-btn mobile-menu-btn"
-            aria-label="فتح قائمة الأقسام"
-            aria-expanded="false"
-            aria-controls="mobile-nav"
-          >
-            <svg class="menu-open-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-              <line x1="4" y1="7" x2="20" y2="7" />
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <line x1="4" y1="17" x2="20" y2="17" />
-            </svg>
-            <svg class="menu-close-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-              <line x1="6" y1="6" x2="18" y2="18" />
-              <line x1="18" y1="6" x2="6" y2="18" />
             </svg>
           </button>
         </div>
@@ -254,23 +230,6 @@
           <div class="lookbook-grid" id="lookbook-grid"></div>
         </div>
       </section>
-
-      <!-- قسم آراء العملاء ومؤشرات الثقة -->
-      <section id="reviews" class="section-block reviews-section" aria-labelledby="reviews-title">
-        <div class="container">
-          <div class="trust-bar reveal" id="trust-stats"></div>
-
-          <div class="section-head reveal">
-            <span class="section-eyebrow">تجارب موثقة</span>
-            <h2 class="section-title" id="reviews-title">ماذا يقول عملاؤنا</h2>
-            <p class="section-desc">
-              انطباعات حقيقية من عملاء اقتنوا قطعاً من وكالة علاء حداد في بغداد والمحافظات.
-            </p>
-          </div>
-
-          <div class="reviews-grid" id="reviews-grid"></div>
-        </div>
-      </section>
     </main>
 
     <!-- تذييل الصفحة (Footer) -->
@@ -345,32 +304,10 @@
               </li>
             </ul>
           </div>
-
-          <div class="footer-col">
-            <h3 class="footer-heading">النشرة البريدية</h3>
-            <p class="footer-newsletter-desc">
-              اشترك لتصلك إشعارات التشكيلات الموسمية الجديدة والعروض الخاصة بهدوء ودون إزعاج.
-            </p>
-            <form id="newsletter-form" class="newsletter-form" novalidate>
-              <label for="newsletter-email" class="sr-only">البريد الإلكتروني</label>
-              <input
-                type="email"
-                id="newsletter-email"
-                name="email"
-                class="newsletter-input"
-                placeholder="بريدك الإلكتروني"
-                required
-                autocomplete="email"
-              />
-              <button type="submit" class="btn btn-primary newsletter-btn">اشتراك</button>
-            </form>
-            <p id="newsletter-feedback" class="newsletter-feedback" role="status" aria-live="polite"></p>
-          </div>
         </div>
 
         <div class="footer-bottom">
           <p>© <span id="current-year">2026</span> وكالة علاء حداد. جميع الحقوق محفوظة.</p>
-          <p class="footer-note">الصور المعروضة حالياً صور توضيحية تجريبية قابلة للاستبدال المباشر بصور الوكالة الأصلية.</p>
         </div>
       </div>
     </footer>
@@ -407,25 +344,15 @@
 
           <div class="qv-option-group">
             <div class="qv-option-label">
-              <span>المقاس:</span>
+              <span>المقاسات المتوفرة:</span>
               <strong id="qv-size-name"></strong>
             </div>
             <div class="size-grid" id="qv-sizes"></div>
           </div>
 
-          <div class="qv-option-group qv-qty-row">
-            <span class="qv-option-label-inline">الكمية:</span>
-            <div class="qty-stepper" aria-label="تحديد الكمية">
-              <button type="button" id="qv-qty-dec" class="qty-btn" aria-label="تقليل الكمية">−</button>
-              <span id="qv-qty-val" class="qty-val">1</span>
-              <button type="button" id="qv-qty-inc" class="qty-btn" aria-label="زيادة الكمية">+</button>
-            </div>
-          </div>
-
           <div class="qv-actions">
-            <button type="button" id="qv-add-btn" class="btn btn-primary btn-block">إضافة إلى السلة</button>
-            <a id="qv-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block">
-              اطلب هذه القطعة عبر واتساب
+            <a id="qv-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+              استفسر عن هذه القطعة عبر واتساب
             </a>
           </div>
 
@@ -488,72 +415,6 @@
         <div class="search-results" id="search-results"></div>
       </div>
     </div>
-
-    <!-- سلة التسوق الجانبية المنزلقة (Slide-over Cart Drawer) -->
-    <div class="overlay drawer-overlay" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
-      <div class="overlay-backdrop" data-close-modal="cart-drawer"></div>
-      <aside class="drawer-panel">
-        <div class="drawer-header">
-          <div>
-            <h2 id="cart-drawer-title" class="drawer-title">سلة التسوق</h2>
-            <p class="drawer-subtitle" id="cart-items-label">0 منتجات</p>
-          </div>
-          <button type="button" class="modal-close-btn static-close" data-close-modal="cart-drawer" aria-label="إغلاق سلة التسوق">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-              <line x1="6" y1="6" x2="18" y2="18" />
-              <line x1="18" y1="6" x2="6" y2="18" />
-            </svg>
-          </button>
-        </div>
-
-        <div class="shipping-progress" id="shipping-progress-wrap">
-          <p class="shipping-progress-text" id="shipping-progress-text"></p>
-          <div class="shipping-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="shipping-track">
-            <span class="shipping-fill" id="shipping-fill"></span>
-          </div>
-        </div>
-
-        <div class="drawer-body" id="cart-body"></div>
-
-        <div class="drawer-footer" id="cart-footer" hidden>
-          <div class="cart-summary-row">
-            <span>المجموع الفرعي</span>
-            <strong id="cart-subtotal" class="cart-subtotal-val">0 د.ع</strong>
-          </div>
-          <p class="cart-shipping-note" id="cart-shipping-note">التوصيل يُحتسب عند تأكيد الطلب.</p>
-
-          <div class="cart-actions">
-            <a id="cart-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
-              إتمام الطلب عبر واتساب
-            </a>
-            <button type="button" id="toggle-quick-order-btn" class="btn btn-outline btn-block">
-              تأكيد الطلب مباشرة
-            </button>
-          </div>
-
-          <form id="quick-order-form" class="quick-order-form" hidden novalidate>
-            <h3 class="qo-title">بيانات التوصيل السريع</h3>
-            <div class="qo-field">
-              <label for="qo-name">الاسم الكامل</label>
-              <input type="text" id="qo-name" required placeholder="مثال: أحمد كريم" autocomplete="name" />
-            </div>
-            <div class="qo-field">
-              <label for="qo-phone">رقم الهاتف</label>
-              <input type="tel" id="qo-phone" required placeholder="0770 000 0000" dir="ltr" autocomplete="tel" />
-            </div>
-            <div class="qo-field">
-              <label for="qo-city">المحافظة والعنوان</label>
-              <input type="text" id="qo-city" required placeholder="بغداد — الكرادة / المنصور..." />
-            </div>
-            <p class="qo-error" id="qo-error" role="alert"></p>
-            <button type="submit" class="btn btn-primary btn-block">إرسال وتأكيد الطلب</button>
-          </form>
-        </div>
-      </aside>
-    </div>
-
-    <!-- إشعارات خفيفة (Toasts) -->
-    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
     <script type="module" src="./js/app.js"></script>
   </body>
